@@ -1,8 +1,27 @@
 <!doctype html>
 <html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Realiza las cuatro operaciones básicas y valida los datos."><title>Ejercicio 5 | Calculadora sencilla</title><link rel="stylesheet" href="css/styles.css"></head>
-<body><div id="root"></div>
+<body>
+<div id="root"></div>
 <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
 <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
 <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-<script type="text/babel" data-presets="env,react" src="js_ejercicio5.js"></script>
+<script>
+fetch("js_ejercicio5.js")
+  .then(function (response) {
+    if (!response.ok) throw new Error("No se pudo cargar el ejercicio.");
+    return response.text();
+  })
+  .then(function (source) {
+    var compiled = Babel.transform(source, {
+      plugins: [["transform-react-jsx", { runtime: "classic" }]]
+    }).code;
+    var script = document.createElement("script");
+    script.textContent = compiled;
+    document.body.appendChild(script);
+  })
+  .catch(function (error) {
+    document.getElementById("root").textContent = "No se pudo cargar el ejercicio. Recarga la página.";
+    console.error(error);
+  });
+</script>
 </body></html>
