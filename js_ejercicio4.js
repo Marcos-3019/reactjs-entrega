@@ -1,0 +1,4 @@
+function App(){const [query,setQuery]=React.useState("");const items=["Perro","Gato","Pez","Conejo","Caballo","Canario","Tortuga"];const filtered=items.filter(item=>item.toLowerCase().includes(query.trim().toLowerCase()));return <main className="container"><a className="back" href="index.html">← Volver al índice</a><section className="panel"><h1>Filtro de búsqueda</h1><p className="subtitle">La lista se filtra automáticamente mientras escribes.</p><label htmlFor="search">Buscar</label><input id="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Por ejemplo: ga"/><ul className="list">{filtered.map(item=><li key={item}>{item}</li>)}</ul>{filtered.length===0&&<p className="muted">No hay resultados.</p>}</section></main>}
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);

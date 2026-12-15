@@ -1,0 +1,4 @@
+function App(){const [text,setText]=React.useState("");const trimmed=text.trim();const words=trimmed?trimmed.split(/\s+/).length:0;const characters=text.replace(/\s/g,"").length;return <main className="container"><a className="back" href="index.html">← Volver al índice</a><section className="panel"><h1>Contador de palabras y caracteres</h1><p className="subtitle">Los contadores se actualizan mientras escribes. Los caracteres no incluyen espacios ni saltos de línea.</p><label htmlFor="paragraph">Escribe tu texto</label><textarea id="paragraph" value={text} onChange={e=>setText(e.target.value)} placeholder="Escribe o pega aquí un párrafo..."/><div className="grid" style={{marginTop:16}}><div className="result"><strong>Palabras: {words}</strong></div><div className="result"><strong>Caracteres: {characters}</strong></div></div></section></main>}
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
